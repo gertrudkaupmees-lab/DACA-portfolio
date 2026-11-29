@@ -10,10 +10,10 @@ Tere! Alustan 11-nädalast intensiivset Data Analyst Career Accelerator (DACA) p
 | Nädal | Teema | Staatus |
 |-------|-------|---------|
 | 0 | Onboarding | Läbitud |
-| 1 | SQL Basics | Käimas |
-| 2 | SQL Cleaning | Tulemas |
-| 3 | SQL JOINs | Tulemas |
-| 4 | SQL Aggregation | Tulemas |
+| 1 | SQL Basics | Läbitud |
+| 2 | SQL Cleaning | Läbitud |
+| 3 | SQL JOINs | Läbitud |
+| 4 | SQL Aggregation | Käimas |
 | 5-6 | Visualiseerimine | Tulemas |
 | 7-8 | Python | Tulemas |
 | 9-10 | Portfoolio + Karjäär | Tulemas |
