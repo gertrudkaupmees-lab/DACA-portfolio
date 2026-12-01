@@ -20,6 +20,7 @@ Grupitöö:
 
 3. Segmentide statistika
 Kliente ja keskmine käive segmentide kaupa
+
 | segment | kliente | keskmine_kaive |
 | ------- | ------- | -------------- |
 | VIP     | 44      | 9916.35        |
