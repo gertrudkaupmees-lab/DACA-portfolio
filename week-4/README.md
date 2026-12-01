@@ -28,6 +28,7 @@ Kliente ja keskmine käive segmentide kaupa
 
 
 Linnad, kus on kõige rohkem VIP-kliente
+
 | city       | vip_kliente |
 | ---------- | ----------- |
 | Tallinn    | 18          |
