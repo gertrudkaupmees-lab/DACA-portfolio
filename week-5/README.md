@@ -2,50 +2,73 @@
 
 GT osa C 
 
-+------------------------------------------------------------------+
-|  ALAÜLESANDE KAART  |  Nädal: 5  |  Meeskond: [nimi]  |  Roll: C |
-|------------------------------------------------------------------|
-|  ROLL: Operations Dashboard (Liis — inventuur, tarneaeg)         |
-|                                                                   |
-|  ÜLESANNE: Liis tahab näha laoseise ja operatsioonide            |
-|  näitajaid. Loo operations dashboard inventuuri olukorra         |
-|  ja müügi jaotusega kaupluste lõikes.                            |
-|                                                                   |
-|  SISEND: inventory, products, sales (Supabase või CSV)           |
-|  VÄLJUND: 2 diagrammi + äritõlgendus (1-2 lauset per diagramm)  |
-|------------------------------------------------------------------|
-|  SAMM-SAMMULT JUHEND:                                            |
-|  1. Vali kaks diagrammi Liis'i jaoks:                            |
-|     - Müük kaupluste lõikes (soovitus: sektordiagramm            |
-|       või tulpdiagramm — Tallinn, Tartu, Pärnu, Online)         |
-|     - Laoseisude jaotus kategooria järgi (tulpdiagramm)          |
-|  2. Hangi andmed (SQL päring või API):                           |
-|     SELECT store_location, SUM(total_price) AS tulu,             |
-|       COUNT(*) AS tehinguid                                      |
-|     FROM sales GROUP BY store_location ORDER BY tulu DESC;       |
-|     ---                                                          |
-|     SELECT p.category, SUM(i.quantity_available) AS kogus        |
-|     FROM inventory i                                             |
-|     JOIN products p ON i.product_id = p.product_id               |
-|     GROUP BY p.category ORDER BY kogus DESC;                     |
-|  3. Loo tööriistas (Power BI või Plotly):                        |
-|     - Sektor või tulp: linnad, nende osakaalud                  |
-|     - Tulpdiagramm: kategooriad ja laokogused                   |
-|  4. Rakenda disainipõhimõtteid:                                  |
-|     - Selge pealkiri ("Müük kaupluste lõikes")                   |
-|     - Sektordiagrammil max 5 osa (sobib ideaalselt)             |
-|     - Laoseisude diagrammil sorteeritud suurimast väikseimani    |
-|  5. Kirjuta äritõlgendus: "Liis, Tallinn moodustab [X]%         |
-|     müügist. Laoseisud näitavad, et [olukord]."                  |
-|------------------------------------------------------------------|
-|  KVALITEEDIKONTROLL:                                             |
-|  [ ] Diagrammid vastavad Liis'i operatsioonivajadusele          |
-|  [ ] Kauplused ja kategooriad on selgelt eristatavad             |
-|  [ ] Liis saab aru, kus on "punased lipud" (nt madal laoseis)   |
-|                                                                   |
-|  AJALIMIIT: 40 minutit                                           |
-|  VIHJE: Inventuuriandmetes võib olla aegunud kirjeid ja          |
-|  negatiivseid koguseid. Filtreeri need välja enne diagrammi.     |
-|  AI VIHJE: "Küsi AI-lt: 'Kuidas visualiseerida laoseise nii,    |
-|  et kriitilised puudujäägid on kohe nähtavad?'"                  |
-+------------------------------------------------------------------+
+Nädal 5: Operations Dashboard
+Väli	Väärtus
+Nädal	5
+Meeskond	[nimi]
+Roll	C
+Sihtkasutaja	Liis (inventuur, tarneaeg)
+Ajalimiit	40 minutit
+Ülesanne
+
+Liis tahab näha laoseise ja operatsioonide näitajaid. Loo operations dashboard, mis näitab inventuuri olukorda ja müügi jaotust kaupluste lõikes.
+
+Sisend ja väljund
+Sisend: inventory, products, sales (Supabase või CSV)
+Väljund: 2 diagrammi + äritõlgendus (1-2 lauset per diagramm)
+Diagrammid
+Müük kaupluste lõikes (sektordiagramm või tulpdiagramm): Tallinn, Tartu, Pärnu, Online
+Laoseisude jaotus kategooria järgi (tulpdiagramm)
+SQL päringud
+1. Müük kaupluste lõikes
+sql
+SELECT store_location,
+       SUM(total_price) AS tulu,
+       COUNT(*) AS tehinguid
+FROM sales
+GROUP BY store_location
+ORDER BY tulu DESC;
+2. Laoseis kategooria järgi
+sql
+SELECT p.category,
+       SUM(i.quantity_available) AS kogus
+FROM inventory i
+JOIN products p ON i.product_id = p.product_id
+GROUP BY p.category
+ORDER BY kogus DESC;
+
+Vihje: Inventuuriandmetes võib olla aegunud kirjeid ja negatiivseid koguseid. Filtreeri need välja enne diagrammi (nt WHERE i.quantity_available >= 0).
+
+Sammud
+Vali kaks diagrammi Liis'i jaoks (vt ülal).
+Hangi andmed SQL päringutega.
+Loo diagrammid tööriistas (Power BI või Plotly):
+sektor- või tulpdiagramm: linnad ja nende osakaalud
+tulpdiagramm: kategooriad ja laokogused
+Rakenda disainipõhimõtteid:
+selge pealkiri (nt "Müük kaupluste lõikes")
+sektordiagrammil max 5 osa
+laoseisude diagramm sorteeritud suurimast väikseimani
+Kirjuta äritõlgendus.
+Äritõlgenduse mall
+
+Liis, Tallinn moodustab [X]% müügist. Laoseisud näitavad, et [olukord].
+
+Kvaliteedikontroll
+[ ] Diagrammid vastavad Liis'i operatsioonivajadusele
+[ ] Kauplused ja kategooriad on selgelt eristatavad
+[ ] Liis saab aru, kus on "punased lipud" (nt madal laoseis)
+Minu lahendus
+Diagramm 1: Müük kaupluste lõikes
+<!-- Lisa siia pilt: ![Müük kaupluste lõikes](images/muuk-kaupluste-loikes.png) -->
+
+Tõlgendus: [1-2 lauset]
+
+Diagramm 2: Laoseis kategooria järgi
+<!-- Lisa siia pilt: ![Laoseis kategooria järgi](images/laoseis-kategooriate-loikes.png) -->
+
+Tõlgendus: [1-2 lauset]
+
+AI vihje
+
+Küsi AI-lt: "Kuidas visualiseerida laoseise nii, et kriitilised puudujäägid on kohe nähtavad?"
