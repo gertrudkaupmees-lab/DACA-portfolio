@@ -67,28 +67,7 @@ ORDER BY kogus DESC;
 
 ## Äritõlgenduse mall
 
-> Liis, Tallinn moodustab **[X]%** müügist. Laoseisud näitavad, et **[olukord]**.
+> Liis, Tallinn moodustab **38%** müügist ja Online **35%** müügist, mis on mõlemad suuremad kui Pärnu ja Tartu müük perioodil kokku. Arvestades, et tip kliendid on meil nt varasema info põhjal Pärnust on kindlasti potensiaalikas antud turgudel laieneda ja end aktiivsemalt turundada.
 
-## Kvaliteedikontroll
+>  Hetke laoseisud näitavad, et laovarude suurusjärgud ei ole korrelatsioonis meie tavapärase top müüdavate kategooriate struktuuriga. Viitab ka laste riiete suurele laoseisule, mis ei müükgist on kõige väiksem osa. 
 
-- [ ] Diagrammid vastavad Liis'i operatsioonivajadusele
-- [ ] Kauplused ja kategooriad on selgelt eristatavad
-- [ ] Liis saab aru, kus on "punased lipud" (nt madal laoseis)
-
-## Minu lahendus
-
-### Diagramm 1: Müük kaupluste lõikes
-
-<!-- Lisa siia pilt: ![Müük kaupluste lõikes](images/muuk-kaupluste-loikes.png) -->
-
-**Tõlgendus:** _[1-2 lauset]_
-
-### Diagramm 2: Laoseis kategooria järgi
-
-<!-- Lisa siia pilt: ![Laoseis kategooria järgi](images/laoseis-kategooriate-loikes.png) -->
-
-**Tõlgendus:** _[1-2 lauset]_
-
-## AI vihje
-
-> Küsi AI-lt: "Kuidas visualiseerida laoseise nii, et kriitilised puudujäägid on kohe nähtavad?"
