@@ -27,7 +27,7 @@ SELECT
 FROM sales
 GROUP BY sale_id
 HAVING COUNT(*) > 1
-ORDER BY koopiate_arv DESC
+ORDER BY koopiate_arv DESC;
 
 -- Duplikaatide mõju müüginumbritele - 4374231.27 - 2909177.98 = 1 465 053.29 eur
 SELECT
@@ -91,7 +91,7 @@ SELECT
 FROM products
 GROUP BY product_name, subcategory, supplier
 HAVING COUNT(*) > 1
-ORDER BY koopiate_arv DESC
+ORDER BY koopiate_arv DESC;
 
 -- Leia tellimused, kus klient on teadmata
 SELECT sale_id, customer_id, total_price
