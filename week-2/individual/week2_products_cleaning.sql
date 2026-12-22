@@ -278,7 +278,7 @@ FROM products
 WHERE retail_price IS NULL OR retail_price <= 0
 ORDER BY retail_price;
 
-Puhastusraport:
+--Puhastusraport:
 -- Päring 1. Duplikaatide ülevaade kõigis tabelites - Kokku leitud Sales tabelis 5116 duplikaati, customers tabelis 130 ja products tabelis 12.
 SELECT 'sales' AS tabel,
     COUNT(*) AS ridu_kokku,
