@@ -53,7 +53,7 @@ HAVING COUNT(*) > 1;
 
 Select
 COUNT(*)
-From customers
+From customers;
 
 -- Kustuta duplikaadid sales tabelist (sama loogika mis W2 sales_test peal)
 DELETE FROM sales
@@ -160,7 +160,7 @@ SELECT
     p.retail_price
 FROM products p
 LEFT JOIN sales s ON p.product_id = s.product_id
-WHERE s.sale_id IS NULL
+WHERE s.sale_id IS NULL;
 
 --Harjutus 2C:kadunud kliendid linnade kaupa ja näitab, mitu kadunud klienti on igas linnas.
 SELECT
@@ -169,7 +169,7 @@ SELECT
 FROM customers c
 LEFT JOIN sales s ON c.customer_id = s.customer_id
 WHERE s.sale_id IS NULL
-GROUP BY c.city
+GROUP BY c.city;
 
 -- Mitu joini:
 SELECT
