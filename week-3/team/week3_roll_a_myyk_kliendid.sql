@@ -14,7 +14,7 @@ SELECT COUNT(DISTINCT city) AS linnu FROM customers; -- 12
 
 
  -- Lihtne INNER JOIN: kliendid, kes on ostnud    
- SELECT        c.first_name,        c.last_name,        c.email,        c.city,        s.sale_id,        s.sale_date,        s.total_price    FROM sales s    INNER JOIN customers c ON s.customer_id = c.customer_id    LIMIT 20;    `
+ SELECT        c.first_name,        c.last_name,        c.email,        c.city,        s.sale_id,        s.sale_date,        s.total_price    FROM sales s    INNER JOIN customers c ON s.customer_id = c.customer_id    LIMIT 20; 
 
 --Leia TOP 10 klienti kogumüügi järgi
 SELECT        c.first_name || ' ' || c.last_name AS klient,        c.city,        COUNT(DISTINCT s.sale_id) AS ostude_arv,        SUM(s.total_price) AS kogumüük    FROM sales s    INNER JOIN customers c ON s.customer_id = c.customer_id    GROUP BY c.customer_id, c.first_name, c.last_name, c.city    ORDER BY kogumüük DESC    LIMIT 10;    
