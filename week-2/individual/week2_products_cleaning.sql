@@ -1,4 +1,4 @@
-             -- Leia duplikaatsed sale_id väärtused
+-- Leia duplikaatsed sale_id väärtused
 SELECT
     sale_id,
     COUNT(*) AS koopiate_arv
