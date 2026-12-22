@@ -50,9 +50,9 @@ GROUP BY subcategory
 ORDER BY subcategory;
 
 --Lisapäring 12 duplikaadi valideerimiseks nt tooted 1356 (0 müüki) 1047
-SELECT*FROM products ORDER BY product_name
+SELECT*FROM products ORDER BY product_name;
 
-SELECT*FROM sales_test
+SELECT*FROM sales_test;
 
 SELECT SUM(total_price) AS käive FROM sales
 WHERE product_id = 1356
