@@ -231,17 +231,17 @@ where
 Select customer_id, total_price, sale_id
 from sales
 where customer_id IS NULL OR total_price <=0
-ORDER BY total_price ASC
+ORDER BY total_price ASC;
 
 --kontroll (0 hindu pole)
 Select customer_id, total_price, sale_id
 from sales
-where total_price =0
+where total_price =0;
 
 --kontroll (tühja väärtusega hindu pole)
 Select customer_id, total_price, sale_id
 from sales
-where total_price IS NULL
+where total_price IS NULL;
 
 --osa 3.2 DISTINCT ja COUNT
 -- Kõik kanalid (korduvad)
@@ -312,7 +312,7 @@ SELECT COUNT(DISTINCT sale_id) AS unikaalseid FROM sales;
 
 --Duplikaate 5116
 SELECT COUNT(*) - COUNT(DISTINCT sale_id)
-FROM sales
+FROM sales;
 
 --Custoers tabeli duplikaadid 510 tk
 SELECT
@@ -344,13 +344,13 @@ FROM sales;
 SELECT sale_id, customer_id, total_price
 FROM sales
 ORDER BY total_price desc 
-LIMIT 10
+LIMIT 10;
 
 --10 väikseimat tellimust JA read, kus summa on 0 või väiksem
 --"Leidsime 305 tellimust, kus summa on 0 või negatiivne."
 SELECT COUNT(total_price) AS hinnad
 FROM sales
-WHERE total_price <= 0
+WHERE total_price <= 0;
 
 SELECT sale_id, customer_id, total_price
 FROM sales
